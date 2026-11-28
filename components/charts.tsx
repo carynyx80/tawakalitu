@@ -23,7 +23,7 @@ export function TrendChart({ token = false }: { token?: boolean }) {
       <CartesianGrid vertical={false} stroke="#e4e9f2" strokeDasharray="4 5" />
       <XAxis dataKey="day" interval={0} tickLine={false} axisLine={false} tick={{ fill: '#68748a', fontSize: 11 }} />
       <YAxis hide domain={['auto', 'auto']} />
-      <Tooltip labelFormatter={() => token ? '$FLICK' : 'Portfolio P&L'} formatter={(value: number) => [`$${value}`, token ? 'Price' : 'P&L']} />
+      <Tooltip labelFormatter={() => token ? '$PISPT' : 'Portfolio P&L'} formatter={(value: number) => [`$${value}`, token ? 'Price' : 'P&L']} />
       <Area type="monotone" dataKey="value" stroke="#1f5bff" strokeWidth={2.5} fill={`url(#${id})`} isAnimationActive={false} />
     </AreaChart>
   </ResponsiveContainer></div>;

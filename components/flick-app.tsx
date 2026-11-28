@@ -18,7 +18,7 @@ type Account = { wallet: string; balance: number; positions: Position[]; claimed
 const defaultAccount: Account = { wallet: '', balance: 2450, positions: initialPositions, claimed: false };
 
 function Wordmark() {
-  return <Link href="/" className="wordmark" aria-label="FLICK home"><span><Zap size={22} fill="currentColor" strokeWidth={2.5} /></span>FLICK<span className="wordmark-period">.</span></Link>;
+  return <Link href="/" className="wordmark" aria-label="pispt home"><span className="brand-mark"><img src="/pispt-logo.jpg" width="34" height="34" alt="" /></span>pispt</Link>;
 }
 
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -135,7 +135,7 @@ export function FlickApp({ portfolioPage = false }: { portfolioPage?: boolean })
         <Ticker prices={prices} tick={tick} />
         <Stats tick={Math.floor(tick / 2)} />
         <Reveal id="markets" className="section markets-section"><div className="wrap">
-          <div className="section-title market-heading"><div><span className="eyebrow blue"><Radio size={14} /> LIVE MARKETS</span><h2>Markets</h2><p>Pick an outcome. See your payout. Flick it.</p></div><span className="market-count"><i className="live-dot" /> {markets.length} markets live</span></div>
+          <div className="section-title market-heading"><div><span className="eyebrow blue"><Radio size={14} /> LIVE MARKETS</span><h2>Markets</h2><p>Pick an outcome. See your payout. Open position.</p></div><span className="market-count"><i className="live-dot" /> {markets.length} markets live</span></div>
           <div className="filters" aria-label="Filter markets">{filters.map(item => <button className={filter === item ? 'active' : ''} aria-pressed={filter === item} onClick={() => setFilter(item)} key={item}>{item}{item === 'Trending' && <Flame size={14} className="flame" />}</button>)}</div>
           <div className="market-layout">
             <motion.div className="market-grid" layout>{visible.map(market => { const index = markets.indexOf(market); return <MarketCard key={market.symbol} market={market} index={index} price={prices[index]} elapsed={elapsed} onTrade={trade} />; })}</motion.div>
@@ -146,7 +146,7 @@ export function FlickApp({ portfolioPage = false }: { portfolioPage?: boolean })
       <Portfolio positions={account.positions} tick={tick} claimed={account.claimed} onClaim={claim} />
       {!portfolioPage && <><Leaderboard /><HowItWorks /><Token /></>}
     </main>
-    <footer><div className="wrap footer-main"><div><Wordmark /><p>Options, without the options chain.</p></div><nav aria-label="Footer navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/#token">$FLICK</Link></nav><div className="socials"><a href="https://x.com/" aria-label="X"><span>𝕏</span></a><a href="https://telegram.org/" aria-label="Telegram"><Send size={16} /></a><a href="https://discord.com/" aria-label="Discord"><span>☏</span></a></div></div><div className="wrap footer-bottom"><span><Zap size={13} fill="currentColor" /> Built on Elysium</span><span className="mini-badge">Preview</span></div></footer>
+    <footer><div className="wrap footer-main"><div><Wordmark /><p>Options, without the options chain.</p></div><nav aria-label="Footer navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/#token">$PISPT</Link></nav><div className="socials"><a href="https://x.com/" aria-label="X"><span>𝕏</span></a><a href="https://telegram.org/" aria-label="Telegram"><Send size={16} /></a><a href="https://discord.com/" aria-label="Discord"><span>☏</span></a></div></div><div className="wrap footer-bottom"><span><Zap size={13} fill="currentColor" /> Built on Elysium</span><span className="mini-badge">Preview</span></div></footer>
     {modal && <Modal title={account.wallet ? 'Connected wallet' : 'Connect Wallet'} onClose={closeWallet}>
       {account.wallet ? <><p>Connected 0x7a3f…c91e via {account.wallet}</p><div className="wallet-balance"><span>Demo balance</span><strong>{money(account.balance)} USDC</strong></div><button className="button secondary disconnect" onClick={() => { updateAccount(previous => ({ ...previous, wallet: '' })); closeWallet(); }}>Disconnect</button></>
         : <><p>Choose a wallet to start with 2,450 demo USDC.</p><div className="wallet-options">{wallets.map(wallet => <button key={wallet.name} disabled={!!pendingWallet} onClick={() => connect(wallet.name)}><span className="provider-icon" style={{ background: wallet.background }}>{wallet.mark}</span><strong>{wallet.name}</strong>{pendingWallet === wallet.name ? <motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: .8, ease: 'linear' }}><LoaderCircle size={18} /></motion.span> : <ArrowUpRight size={16} />}</button>)}</div></>}

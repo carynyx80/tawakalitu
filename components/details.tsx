@@ -73,7 +73,7 @@ export function HowItWorks() {
   const steps = [
     { title: 'Pick a market', text: 'Find a question about a stock, commodity, crypto asset, or pre-IPO company.', Icon: Layers3 },
     { title: 'Choose up or down', text: 'Select an outcome and set your stake. You’ll see the potential payout up front.', Icon: MousePointer2 },
-    { title: 'Flick it', text: 'Open your position in one tap and follow its performance in Portfolio.', Icon: Zap },
+    { title: 'Open position', text: 'Open your position in one tap and follow its performance in Portfolio.', Icon: Zap },
   ];
   return <Reveal id="how-it-works" className="section how-section"><div className="wrap">
     <div className="section-title"><span className="eyebrow blue"><Zap size={14} /> THE BASICS</span><h2>How it works</h2><p>From market to position in three steps.</p></div>
@@ -87,7 +87,7 @@ export function HowItWorks() {
 
 export function Token() {
   return <Reveal id="token" className="section token-section"><div className="wrap token-panel">
-    <div><span className="eyebrow token-eyebrow"><Zap size={14} fill="currentColor" /> THE FLICK TOKEN</span><h2>$FLICK</h2><ul>{['Fee discounts', 'Boosted payouts', 'Stake for a share of fees'].map(utility => <li key={utility}><Check size={16} /> {utility}</li>)}</ul><motion.button className="button white-button" whileTap={{ scale: .96 }}>Buy on Elysium <ArrowUpRight size={17} /></motion.button></div>
-    <div className="panel chart-panel token-chart"><div className="chart-heading"><div><span><ChartNoAxesCombined size={14} /> $FLICK / USDC</span><h3>$0.248</h3></div><span className="mini-badge positive">+8.42%</span></div><TrendChart token /></div>
+    <div><span className="eyebrow token-eyebrow"><Zap size={14} fill="currentColor" /> THE PISPT TOKEN</span><h2>$PISPT</h2><ul>{['Fee discounts', 'Boosted payouts', 'Stake for a share of fees'].map(utility => <li key={utility}><Check size={16} /> {utility}</li>)}</ul><motion.button className="button white-button" whileTap={{ scale: .96 }}>Buy on Elysium <ArrowUpRight size={17} /></motion.button></div>
+    <div className="panel chart-panel token-chart"><div className="chart-heading"><div><span><ChartNoAxesCombined size={14} /> $PISPT / USDC</span><h3>$0.248</h3></div><span className="mini-badge positive">+8.42%</span></div><TrendChart token /></div>
   </div></Reveal>;
 }

@@ -40,7 +40,7 @@ export function MarketCard({ market, price, elapsed, index, onTrade }: Props) {
     {custom && <input className="custom-stake" aria-label={`${market.symbol} custom stake in USDC`} type="number" min="1" step=".01" value={amount} onChange={event => setAmount(event.target.value)} />}
     <div className="market-meta"><span>Potential payout</span><strong>Win ${money(Number.isFinite(payout) ? payout : 0)} <small>· {market.odds[side].toFixed(2)}x</small></strong></div>
     <motion.button type="button" className={`button primary flick-button ${status === 'done' ? 'completed' : ''}`} whileTap={{ scale: .97 }} animate={{ borderRadius: status === 'pending' ? 26 : 10 }} disabled={status !== 'ready' || !Number.isFinite(stake) || stake < 1 || !remaining} onClick={submit}>
-      {status === 'pending' ? <><motion.span animate={{ rotate: 360 }} transition={{ duration: .8, repeat: Infinity, ease: 'linear' }}><LoaderCircle size={16} /></motion.span> Opening…</> : status === 'done' ? <><Check size={16} /> Position opened</> : <><Zap size={15} fill="currentColor" /> Flick it</>}
+      {status === 'pending' ? <><motion.span animate={{ rotate: 360 }} transition={{ duration: .8, repeat: Infinity, ease: 'linear' }}><LoaderCircle size={16} /></motion.span> Opening…</> : status === 'done' ? <><Check size={16} /> Position opened</> : <><Zap size={15} fill="currentColor" /> Open position</>}
     </motion.button>
     <div className="expiry"><span><Clock3 size={12} /> {remaining ? `Expires in ${expiry}` : 'Expired'}</span>{hash && <span title={hash}>Tx {hash.slice(0, 8)}…{hash.slice(-4)}</span>}</div>
   </motion.article>;

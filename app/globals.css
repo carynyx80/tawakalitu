@@ -22,7 +22,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; height: 71px; }
 .wordmark { display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.085em; font-weight: 800; font-size: 29px; line-height: 1; }
 .wordmark > span:first-child { display: grid; place-items: center; color: white; background: var(--blue); width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 4px 9px #1f5bff39; }
-.wordmark-period { color: var(--blue); margin-left: -7px; }
+.wordmark .brand-mark, .float-zap { overflow: hidden; }
+.brand-mark img, .float-zap img { width: 100%; height: 100%; object-fit: cover; transform: translateY(9.5%) scale(1.74); }
+.wordmark { letter-spacing: -.065em; }
 .desktop-nav, .nav-actions { display: flex; align-items: center; }
 .desktop-nav { gap: clamp(20px, 2.4vw, 36px); }
 .desktop-nav a { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }

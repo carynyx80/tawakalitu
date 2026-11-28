@@ -26,10 +26,10 @@ export const stats = [
 ];
 export const activity = [
   { wallet: '0x91b…e2', action: 'won $340 on', market: 'GOLD UP', win: true },
-  { wallet: '0x4c2…7a', action: 'flicked $50 on', market: 'SPACEX IPO > $1.5T', win: false },
-  { wallet: '0x82a…d0', action: 'flicked $20 on', market: 'NVDA UP', win: false },
+  { wallet: '0x4c2…7a', action: 'staked $50 on', market: 'SPACEX IPO > $1.5T', win: false },
+  { wallet: '0x82a…d0', action: 'staked $20 on', market: 'NVDA UP', win: false },
   { wallet: '0xb19…5f', action: 'won $126 on', market: 'BTC YES', win: true },
-  { wallet: '0x6da…91', action: 'flicked $100 on', market: 'TSLA NO', win: false },
+  { wallet: '0x6da…91', action: 'staked $100 on', market: 'TSLA NO', win: false },
   { wallet: '0x71f…8c', action: 'won $218 on', market: 'AAPL YES', win: true },
 ];
 export const traders = ['DeltaDegen','BlueWhale','GammaGhost','PixelBull','GoldRush','ThetaClub','Moonshift','Atlas','LongStory','UpOnly','SideQuest','Minted','TapeReader','Nova','SignalZero','HedgePilot','StrikeZone','Skylark','Orbital','Vega'].map((name, i) => ({
@@ -39,7 +39,7 @@ export const faq = [
   ['What exactly am I buying?', 'Each card represents a position on a specific outcome. The stake is the amount you pay, and the displayed payout is what you receive if that outcome resolves in your favor.'],
   ['How are payouts calculated?', 'Your potential payout is your stake multiplied by the odds shown for your selected outcome. The payout includes your original stake.'],
   ['What happens when a market expires?', 'The outcome is resolved at the expiry time. Winning positions can be claimed from Portfolio, and settled positions appear in your history.'],
-  ['Do I need real funds to try FLICK?', 'This preview uses a simulated wallet and 2,450 demo USDC. Every price, trade, and payout is simulated in your browser.'],
+  ['Do I need real funds to try pispt?', 'This preview uses a simulated wallet and 2,450 demo USDC. Every price, trade, and payout is simulated in your browser.'],
 ];
 export type Position = { id: string; asset: string; side: string; stake: number; payout: number; pnl: number };
 export const initialPositions: Position[] = [
